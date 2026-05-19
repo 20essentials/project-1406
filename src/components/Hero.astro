@@ -23,7 +23,7 @@ import { baseUrl } from '@/utils/functions';
             style={{
               [`${i < 2 ? 'top' : 'bottom'}`]: 0,
               [`${i % 2 === 0 ? 'left' : 'right'}`]: 0,
-             transform: `rotate(${[0,90,-90,180][i]}deg)`
+              transform: `rotate(${[0, 90, -90, 180][i]}deg)`
             }}
           />
         ))
@@ -49,21 +49,25 @@ import { baseUrl } from '@/utils/functions';
       grid-template-columns: auto auto;
       place-items: center;
       place-content: center;
-      /* position: relative; */
       anchor-name: --reference;
-      /* anchor-scope: --reference; */
+      isolation: isolate;
 
       .am-focus {
-        width: 100%;
-        height: 100%;
         position: absolute;
         position-anchor: --reference;
         top: anchor(top);
         bottom: anchor(bottom);
         left: anchor(left);
         right: anchor(right);
-        transition: all 300ms ease-in-out;
+        transition:
+          top 300ms ease-in-out,
+          right 300ms ease-in-out,
+          bottom 300ms ease-in-out,
+          left 300ms ease-in-out;
         pointer-events: none;
+        background-color: #fff2;
+        backdrop-filter: blur(0.5vmax);
+        z-index: -1;
 
         .am-focus-item {
           position: absolute;
@@ -80,11 +84,10 @@ import { baseUrl } from '@/utils/functions';
       padding: 0.75vmax;
       width: 14vmax;
       height: 14vmax;
-      border: 0.1vmax solid #eee;
+      border: 0.1vmax solid #fff4;
 
       &:hover {
         anchor-name: --reference;
-        background-color: red;
       }
 
       .am-img {
