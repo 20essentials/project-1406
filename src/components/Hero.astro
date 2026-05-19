@@ -7,10 +7,28 @@ import { baseUrl } from '@/utils/functions';
     {
       Array.from({ length: 4 }).map((_, i) => (
         <aside class='am-card'>
-          <img class='am-img' src={baseUrl(`/assets/a${i}.avif`)} alt='Image' />
+          <img
+            class='am-img'
+            src={baseUrl(`/assets/a${i + 1}.avif`)}
+            alt='Image'
+          />
         </aside>
       ))
     }
+    <div class='am-focus'>
+      {
+        Array.from({ length: 4 }).map((_, i) => (
+          <aside
+            class='am-focus-item'
+            style={{
+              [`${i < 2 ? 'top' : 'bottom'}`]: 0,
+              [`${i % 2 === 0 ? 'left' : 'right'}`]: 0,
+             transform: `rotate(${[0,90,-90,180][i]}deg)`
+            }}
+          />
+        ))
+      }
+    </div>
   </aside>
 </section>
 
@@ -31,13 +49,29 @@ import { baseUrl } from '@/utils/functions';
       grid-template-columns: auto auto;
       place-items: center;
       place-content: center;
+      position: relative; /* quitar luego tal vez */
+
+      .am-focus {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+
+        .am-focus-item {
+          position: absolute;
+          width: 10%;
+          height: 10%;
+          background-color: transparent;
+          border-top: 0.25vmax solid #fff;
+          border-left: 0.25vmax solid #fff;
+        }
+      }
     }
 
     .am-card {
       padding: 0.75vmax;
-      width: 16vmax;
-      height: 9vmax;
-      border: 0.1vmax solid #eee;
+      width: 14vmax;
+      height: 14vmax;
+      /* border: 0.1vmax solid #eee; */
 
       .am-img {
         width: 100%;
